@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak, My Love</title>
+    <!-- Importing romantic cursive and elegant serif fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles & Romantic Gradient Background */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at bottom center, #2b0f4c 0%, #0a0616 100%);
+            font-family: 'Playfair Display', serif;
+            user-select: none; /* Prevents text selection on tapping */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Starry Background Container */
+        #stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #ffffff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle infinite ease-in-out;
+        }
+
+        /* Start Screen Overlay (Frosted Glass Effect) */
+        #start-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 6, 22, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ffd1dc;
+            cursor: pointer;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+        }
+
+        .tap-text {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-style: italic;
+            text-shadow: 0 0 15px rgba(255, 209, 220, 0.5);
+            animation: pulse 2s infinite ease-in-out;
+            letter-spacing: 2px;
+        }
+
+        .tap-subtext {
+            font-size: 1rem;
+            margin-top: 15px;
+            opacity: 0.7;
+            font-family: sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* The Moon (Crescent style) */
+        .moon {
+            position: absolute;
+            top: 12%;
+            right: 15%;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow: -20px 20px 0 0 #fffae6, -20px 20px 30px 0 rgba(255, 250, 230, 0.4);
+            z-index: 1;
+            opacity: 0;
+            transform: rotate(-10deg);
+        }
+
+        /* Center Text Container */
+        .greeting-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            pointer-events: none;
+            width: 90%;
+            max-width: 800px;
+        }
+
+        /* "Eid Mubarak" Styling - Rose Gold */
+        .eid-text {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            background: linear-gradient(45deg, #f8e9a1, #dfb16e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 8px;
+            margin: 0;
+            opacity: 0;
+            transform: translateY(30px);
+            filter: drop-shadow(0 0 10px rgba(223, 177, 110, 0.3));
+        }
+
+        /* "Hafsa" Styling with Heartbeat */
+        .name-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(5rem, 15vw, 11rem);
+            color: #ff4d79;
+            margin: -20px 0 15px 0;
+            opacity: 0;
+            transform: scale(0.8);
+            text-shadow: 0 0 25px rgba(255, 77, 121, 0.7), 0 0 50px rgba(255, 0, 85, 0.5);
+        }
+
+        /* Romantic Message */
+        .message-text {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #ffe6eb;
+            font-style: italic;
+            opacity: 0;
+            letter-spacing: 1.5px;
+            line-height: 1.8;
+            text-shadow: 0 0 15px rgba(255, 230, 235, 0.3);
+            transform: translateY(20px);
+        }
+
+        /* --- Animations Triggered by JavaScript --- */
+        body.start-anim .moon {
+            animation: fadeInMoon 3s forwards 0.5s, floatMoon 6s ease-in-out infinite 3.5s;
+        }
+        body.start-anim .eid-text {
+            animation: fadeUp 2.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 1.5s;
+        }
+        body.start-anim .name-text {
+            animation: popIn 2.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 3s, heartbeat 3s infinite 5.5s;
+        }
+        body.start-anim .message-text {
+            animation: fadeUp 2.5s ease forwards 4.5s;
+        }
+
+        /* Animation Keyframes */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        @keyframes fadeUp { 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        @keyframes popIn { 
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; } 
+        }
+        @keyframes fadeInMoon { 
+            to { opacity: 1; } 
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); box-shadow: 0 0 5px #fff; }
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 25px rgba(255, 77, 121, 0.7); }
+            15% { transform: scale(1.03); text-shadow: 0 0 35px rgba(255, 77, 121, 0.9); }
+            30% { transform: scale(1); text-shadow: 0 0 25px rgba(255, 77, 121, 0.7); }
+            45% { transform: scale(1.03); text-shadow: 0 0 35px rgba(255, 77, 121, 0.9); }
+            60% { transform: scale(1); text-shadow: 0 0 25px rgba(255, 77, 121, 0.7); }
+        }
+        @keyframes floatMoon {
+            0%, 100% { transform: translateY(0) rotate(-10deg); }
+            50% { transform: translateY(-15px) rotate(-5deg); }
+        }
+
+        /* Canvas for Floating Hearts */
+        #heart-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element (Hidden) -->
+    <audio id="bg-music" loop>
+        <!-- Place music.mp3 in the same folder as this file -->
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Starry Background -->
+    <div id="stars-container"></div>
+
+    <!-- Glowing Moon -->
+    <div class="moon"></div>
+
+    <!-- Romantic Text Elements -->
+    <div class="greeting-container">
+        <h1 class="eid-text">EID MUBARAK</h1>
+        <h2 class="name-text">Hafsa</h2>
+        <p class="message-text">You are the peace in my heart and the light of my world.<br>Every moment is a blessing just because you are in it.</p>
+    </div>
+
+    <!-- Interactive Heart Canvas -->
+    <canvas id="heart-canvas"></canvas>
+
+    <!-- Tap to Begin Screen -->
+    <div id="start-screen">
+        <div class="tap-text">Tap to open your gift, my love...</div>
+        <div class="tap-subtext">(Turn on your sound)</div>
+    </div>
+
+    <script>
+        // --- 0. Generate Starry Sky ---
+        const starsContainer = document.getElementById('stars-container');
+        const starCount = 100;
+        for (let i = 0; i < starCount; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            
+            // Randomize position, size, and twinkle speed
+            let size = Math.random() * 2.5 + 0.5;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            
+            let duration = Math.random() * 3 + 2;
+            let delay = Math.random() * 3;
+            star.style.animationDuration = duration + 's';
+            star.style.animationDelay = delay + 's';
+            
+            starsContainer.appendChild(star);
+        }
+
+        // --- 1. Start Experience Logic ---
+        const startScreen = document.getElementById('start-screen');
+        const bgMusic = document.getElementById('bg-music');
+        let isStarted = false;
+
+        startScreen.addEventListener('click', () => {
+            if(isStarted) return;
+            isStarted = true;
+
+            // Fade out the start screen smoothly
+            startScreen.style.opacity = '0';
+            setTimeout(() => {
+                startScreen.style.visibility = 'hidden';
+            }, 1500);
+
+            // Play the music (catching errors if file is missing)
+            bgMusic.volume = 0.6; // Soft romantic volume
+            bgMusic.play().catch(e => console.log("Audio play failed. Ensure music.mp3 is present."));
+
+            // Start the CSS animations
+            document.body.classList.add('start-anim');
+
+            // Start floating hearts to accompany the text
+            setTimeout(spawnFloatingHeart, 2500); 
+        });
+
+
+        // --- 2. Canvas & Heart Physics Logic ---
+        const canvas = document.getElementById('heart-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Handle High-DPI displays for crisp rendering
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const hearts = [];
+        // Elegant romantic color palette
+        const colors = ['#ff4d79', '#ff7597', '#ff99b3', '#ffb3c6', '#ffd1dc', '#ff1a53'];
+
+        class Heart {
+            constructor(x, y, isBurst = false) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || canvas.height + 50;
+                this.isBurst = isBurst;
+                
+                // Add rotation to make them look more natural
+                this.rotation = Math.random() * Math.PI * 2;
+                
+                if (isBurst) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 6 + 2;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed;
+                    this.life = 1;
+                    this.decay = Math.random() * 0.015 + 0.01;
+                    this.size = Math.random() * 0.6 + 0.3;
+                    this.rotationSpeed = (Math.random() - 0.5) * 0.2;
+                } else {
+                    this.vx = (Math.random() - 0.5) * 1.5;
+                    this.vy = -(Math.random() * 2.5 + 1);
+                    this.life = 1;
+                    this.decay = Math.random() * 0.005 + 0.002;
+                    this.size = Math.random() * 0.5 + 0.2;
+                    this.rotationSpeed = (Math.random() - 0.5) * 0.05;
+                }
+                
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.life);
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.scale(this.size, this.size);
+                
+                // Draw a perfect heart path
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(0, -3, -5, -15, -15, -15);
+                ctx.bezierCurveTo(-30, -15, -30, 7.5, -30, 7.5);
+                ctx.bezierCurveTo(-30, 20, -15, 33, 0, 45);
+                ctx.bezierCurveTo(15, 33, 30, 20, 30, 7.5);
+                ctx.bezierCurveTo(30, 7.5, 30, -15, 15, -15);
+                ctx.bezierCurveTo(5, -15, 0, -3, 0, 0);
+                
+                ctx.fillStyle = this.color;
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 20; // Soft glowing edges
+                ctx.fill();
+                ctx.restore();
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.rotation += this.rotationSpeed;
+                
+                if (this.isBurst) {
+                    this.vy += 0.15; // Gentle gravity pulls bursts down
+                    this.vx *= 0.98; // Friction slows horizontal movement
+                } else {
+                    this.x += Math.sin(this.y * 0.03) * 0.8; // Swaying motion
+                }
+                
+                this.life -= this.decay;
+            }
+        }
+
+        function spawnFloatingHeart() {
+            if (hearts.length < 40 && document.hasFocus()) { // Only spawn if tab is active
+                hearts.push(new Heart());
+            }
+            // Randomize spawn interval for a more natural look
+            setTimeout(spawnFloatingHeart, Math.random() * 600 + 300);
+        }
+
+        function createHeartBurst(x, y) {
+            // Only allow bursts after the start screen is gone
+            if(!isStarted) return; 
+
+            // Spawn 15-20 hearts per click
+            const amount = Math.floor(Math.random() * 6) + 15;
+            for (let i = 0; i < amount; i++) {
+                hearts.push(new Heart(x, y, true));
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Iterate backwards to safely remove dead particles
+            for (let i = hearts.length - 1; i >= 0; i--) {
+                const heart = hearts[i];
+                if (heart.life <= 0 || heart.y > canvas.height + 100) {
+                    hearts.splice(i, 1);
+                } else {
+                    heart.update();
+                    heart.draw();
+                }
+            }
+        }
+
+        // --- 3. Interaction Event Listeners ---
+        window.addEventListener('click', (e) => {
+            // Ignore the first click on the start screen overlay
+            if(e.target === startScreen || startScreen.contains(e.target)) return;
+            createHeartBurst(e.clientX, e.clientY);
+        });
+        
+        window.addEventListener('touchstart', (e) => {
+            if(e.target === startScreen || startScreen.contains(e.target)) return;
+            // Handle multiple finger taps
+            for(let i=0; i<e.touches.length; i++){
+                createHeartBurst(e.touches[i].clientX, e.touches[i].clientY);
+            }
+        });
+
+        // Start the animation loop
+        animate();
+    </script>
+</body>
+</html>
+
